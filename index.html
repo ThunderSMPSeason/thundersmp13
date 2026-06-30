@@ -342,7 +342,7 @@
                             <input type="text" id="p-team" class="input-field" placeholder="e.g. Team Alpha" required>
                         </div>
                     </div>
-                    <button type="submit" class="submit-btn">Register Team & Sync Live</button>
+                    <button type="submit" class="submit-btn">Register Team & Save Permanently</button>
                 </form>
             </div>
 
@@ -416,8 +416,8 @@
         { ign: "CuteCappuccino", skinIGN: "CuteCappuccino", title: "Combat Master", tiers: ["🧪 HT3 (Nethpot)", "💎 LT3 (Diapot)", "⚔️ HT4 (Sword)", "🔨 HT4 (Smp)", "🏹 LT4 (Uhc)", "🔮 LT4 (Crystal)", "🌌 LT4"] }
     ];
 
-    // Local Array Storage to host dynamically user-registered custom teams
-    const registeredTeamsList = [];
+    // Local Array Storage (Loads data directly from LocalStorage if it exists)
+    let registeredTeamsList = JSON.parse(localStorage.getItem('thunder_smp_teams')) || [];
 
     // Local Mathematical Dynamic Calculation Scoring Engines Systems
     function runPointCalc(tiers) {
@@ -460,33 +460,38 @@
                     <div class="badge-container">${badges}</div>
                 </div>`;
         });
+
+        // Load previously saved teams on start
+        updateTeamTopUI();
     }
 
-    // Dynamic Runtime Team Registration Engine System Logic
+    // Dynamic Runtime Team Registration Engine System Logic with LocalStorage Saving
     function registerTeamEngine(event) {
-        event.preventDefault(); // Form reload control blocks
+        event.preventDefault(); 
 
         const ignInput = document.getElementById('p-ign').value.trim();
         const regionInput = document.getElementById('p-region').value;
         const teamInput = document.getElementById('p-team').value.trim();
 
-        // Object generation architecture
         const newTeamNode = {
             name: teamInput,
             leader: ignInput,
             region: regionInput
         };
 
-        // Inject inside runtime temporary database space
+        // Inject inside array
         registeredTeamsList.push(newTeamNode);
 
-        // Instantly force UI re-render updates inside Team Top panel list spaces
+        // SAVE ENTIRE LIST TO LOCAL STORAGE (Hamesha ke liye save!)
+        localStorage.setItem('thunder_smp_teams', JSON.stringify(registeredTeamsList));
+
+        // Instantly force UI re-render updates
         updateTeamTopUI();
 
         // Clear inputs array elements
         document.getElementById('teamRegisterForm').reset();
         
-        // Auto-switch display view context direct on Team Top tab pane views to show confirmation
+        // Auto-switch view to Team Top tab
         switchTab('team');
     }
 
